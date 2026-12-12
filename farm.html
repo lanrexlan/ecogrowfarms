@@ -1,1175 +1,311 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Farm — EcoGrow Farms</title>
-  <link rel="icon" type="image/svg+xml" href="/Images/ecogrow-farms-icon-logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    :root {
-      --page:       #e9f0dd;   /* light sage page ground */
-      --page-deep:  #dfe9cf;
-      --card:       #ffffff;
-      --ink:        #121712;   /* near-black green text */
-      --ink-soft:   #3d463c;
-      --ink-mute:   #6b7566;
-      --forest:     #14231a;   /* dark hero panel */
-      --forest-2:   #1b2f22;
-      --forest-3:   #24402e;
-      --lime:       #a8e63c;   /* glow accent on dark */
-      --lime-soft:  rgba(168,230,60,0.16);
-      --green:      #3e7d32;   /* accent on light */
-      --green-deep: #2c5a24;
-      --line:       rgba(18,23,18,0.12);
-      --line-soft:  rgba(18,23,18,0.07);
-      --white:      #f4f8ee;
-      --mist:       rgba(244,248,238,0.62);
-      --mist-dim:   rgba(244,248,238,0.38);
-
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body:    'Space Grotesk', sans-serif;
-      --font-mono:    'IBM Plex Mono', monospace;
-
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 10px;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--page);
-      color: var(--ink);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    ::selection { background: var(--lime); color: var(--forest); }
-
-    /* ── NAV — floating pills ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 2rem;
-      pointer-events: none;
-    }
-    nav > * { pointer-events: auto; }
-    .nav-brand {
-      display: flex; align-items: center; gap: 0.65rem;
-      text-decoration: none;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      padding: 0.5rem 1.1rem 0.5rem 0.7rem; border-radius: 999px;
-      border: 1px solid var(--line-soft);
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-    }
-    .nav-brand-img { width: 30px; height: 30px; object-fit: contain; }
-    .nav-brand-wordmark { display: flex; flex-direction: column; line-height: 1.05; }
-    .nav-brand-wordmark strong {
-      font-weight: 700; font-size: 0.95rem; color: var(--ink); letter-spacing: -0.01em;
-    }
-    .nav-brand-wordmark span {
-      font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--green);
-    }
-
-    .nav-links {
-      display: flex; align-items: center; gap: 0.25rem; list-style: none;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      padding: 0.35rem; border-radius: 999px;
-      border: 1px solid var(--line-soft);
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-    }
-    .nav-links a {
-      font-size: 0.82rem; font-weight: 500; color: var(--ink-soft);
-      text-decoration: none; letter-spacing: 0.01em;
-      padding: 0.5rem 1.05rem; border-radius: 999px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-links a:hover { background: var(--page-deep); color: var(--ink); }
-
-    .nav-right { display: flex; align-items: center; gap: 0.5rem; }
-    .nav-cta {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.82rem; font-weight: 600;
-      text-decoration: none; color: var(--ink);
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      padding: 0.6rem 1.3rem; border-radius: 999px;
-      border: 1.5px solid var(--green);
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-cta .arr {
-      width: 20px; height: 20px; border-radius: 50%;
-      border: 1.5px solid var(--green);
-      display: grid; place-items: center;
-      font-size: 0.7rem; color: var(--green);
-      transition: background 0.2s, color 0.2s, transform 0.2s;
-    }
-    .nav-cta:hover { background: var(--forest); color: var(--white); border-color: var(--forest); }
-    .nav-cta:hover .arr { background: var(--lime); border-color: var(--lime); color: var(--forest); transform: translateX(2px); }
-
-    .hamburger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; border: 1px solid var(--line-soft); padding: 12px 11px;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      border-radius: 999px;
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-    }
-    .hamburger span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; }
-
-    .drawer {
-      display: none; position: fixed; inset: 0;
-      background: var(--forest); z-index: 290;
-      flex-direction: column; align-items: center; justify-content: center; gap: 1.8rem;
-    }
-    .drawer.open { display: flex; }
-    .drawer a {
-      font-size: 2rem; font-weight: 700;
-      color: var(--white); text-decoration: none; transition: color 0.2s;
-      letter-spacing: -0.02em;
-    }
-    .drawer a:hover { color: var(--lime); }
-    .drawer-close {
-      position: absolute; top: 1.5rem; right: 1.8rem;
-      background: none; border: none; cursor: pointer;
-      font-size: 1.5rem; color: var(--mist);
-    }
-
-    /* ── SHARED SECTION UTILITIES ── */
-    .s-label {
-      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--green);
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      margin-bottom: 1.3rem;
-    }
-    .s-label::before { content: ''; width: 22px; height: 1.5px; background: var(--green); opacity: 0.6; }
-    .s-h2 {
-      font-size: clamp(1.9rem, 3.4vw, 3rem);
-      font-weight: 700; line-height: 1.08; letter-spacing: -0.025em;
-      color: var(--ink); margin-bottom: 1.2rem;
-    }
-    .s-h2 em { font-style: italic; color: var(--green); }
-    .s-sub { font-size: 0.95rem; line-height: 1.85; color: var(--ink-mute); font-weight: 300; }
-    .section-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-
-    /* ── PAGE HERO — dark inset panel ── */
-    #hero { padding: 5.2rem 1.25rem 1.25rem; }
-    .hero-panel {
-      position: relative;
-      background: linear-gradient(150deg, var(--forest) 0%, #101c14 55%, var(--forest-2) 100%);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: flex; flex-direction: column; gap: 2.5rem;
-      padding: clamp(2.5rem, 5vw, 4.5rem);
-    }
-    #hero-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .hero-panel::after {
-      content: '';
-      position: absolute; width: 640px; height: 640px;
-      background: radial-gradient(circle, rgba(168,230,60,0.1) 0%, transparent 62%);
-      top: -180px; right: -140px; pointer-events: none;
-    }
-
-    .hero-top { position: relative; z-index: 2; max-width: 780px; }
-    .hero-kicker {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.22em;
-      color: var(--lime); text-transform: uppercase;
-      border: 1px solid rgba(168,230,60,0.3);
-      padding: 0.4rem 0.9rem; border-radius: 999px;
-      margin-bottom: 2rem;
-    }
-    .hero-kicker::before {
-      content: '';
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--lime);
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.25} }
-
-    .hero-h1 {
-      font-size: clamp(2.5rem, 5vw, 4.6rem);
-      font-weight: 700; line-height: 1.05; letter-spacing: -0.03em;
-      color: var(--white); margin-bottom: 0;
-    }
-    .hero-h1 em { font-style: italic; color: var(--lime); }
-
-    .hero-bottom { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 1.8rem; }
-    .hero-bottom-copy p {
-      font-size: 0.94rem; line-height: 1.82; color: var(--mist);
-      font-weight: 300; max-width: 640px; margin-bottom: 1rem;
-    }
-    .hero-bottom-copy p:last-child { margin-bottom: 0; }
-
-    .loc-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .loc-chip {
-      display: inline-flex; align-items: center;
-      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em;
-      text-transform: uppercase;
-      border: 1px solid rgba(244,248,238,0.25); color: var(--mist);
-      padding: 0.4rem 0.9rem; border-radius: 999px;
-    }
-    .loc-chip.lime { border-color: rgba(168,230,60,0.35); color: var(--lime); }
-
-    /* ── PRODUCE (WHAT WE GROW) — light ── */
-    #produce { position: relative; padding: 7rem 0; overflow: hidden; }
-    #produce-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .produce-wrap { position: relative; z-index: 1; }
-    .produce-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
-    .produce-copy p {
-      font-size: 0.94rem; line-height: 1.88; color: var(--ink-mute);
-      font-weight: 300; margin-bottom: 1.1rem;
-    }
-    .produce-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .grow-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md); padding: 1.7rem 1.6rem;
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .grow-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(18,23,18,0.08); }
-    .grow-card-icon {
-      width: 42px; height: 42px; border-radius: 12px;
-      background: #edf6dd; border: 1px solid rgba(62,125,50,0.15);
-      display: grid; place-items: center; font-size: 1.15rem; margin-bottom: 1rem;
-    }
-    .grow-card-name { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; }
-    .grow-card-note { font-size: 0.79rem; line-height: 1.68; color: var(--ink-mute); }
-    .grow-card-season {
-      margin-top: 0.75rem; display: inline-block;
-      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--green-deep);
-      background: var(--lime-soft); border: 1px solid rgba(62,125,50,0.18);
-      padding: 0.2rem 0.6rem; border-radius: 999px;
-    }
-
-    /* ── OPERATIONS — page-deep ── */
-    #operations { padding: 7rem 0; background: var(--page-deep); }
-    .ops-head { max-width: 620px; margin-bottom: 3.5rem; }
-    .ops-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .op-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md); padding: 2rem 1.9rem;
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      transition: transform 0.25s, box-shadow 0.25s;
-      position: relative; overflow: hidden;
-    }
-    .op-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(18,23,18,0.08); }
-    .op-card::after {
-      content: attr(data-mark);
-      position: absolute; right: 1rem; bottom: -1rem;
-      font-size: 6rem; font-weight: 700; line-height: 1;
-      color: rgba(62,125,50,0.05); pointer-events: none; user-select: none;
-    }
-    .op-card-top { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.2rem; }
-    .op-icon {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
-      background: #edf6dd; border: 1px solid rgba(62,125,50,0.15);
-      display: grid; place-items: center; font-size: 1.2rem;
-    }
-    .op-title { font-size: 1.1rem; font-weight: 700; color: var(--ink); line-height: 1.25; margin-bottom: 0.35rem; }
-    .op-powered {
-      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.13em;
-      text-transform: uppercase; color: var(--green-deep);
-      background: var(--lime-soft); border: 1px solid rgba(62,125,50,0.18);
-      padding: 0.2rem 0.6rem; border-radius: 999px; display: inline-block;
-    }
-    .op-desc { font-size: 0.83rem; line-height: 1.78; color: var(--ink-mute); margin-bottom: 1.2rem; }
-    .op-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-    .op-bullets li {
-      font-size: 0.78rem; color: var(--ink-mute);
-      display: flex; align-items: flex-start; gap: 0.55rem; line-height: 1.55;
-    }
-    .op-bullets li::before {
-      content: ''; width: 4px; height: 4px; border-radius: 50%;
-      background: var(--green); flex-shrink: 0; margin-top: 0.42rem;
-    }
-
-    /* ── LOCATION & LAND ── */
-    #location { position: relative; padding: 7rem 0; overflow: hidden; }
-    #location-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .location-wrap { position: relative; z-index: 1; }
-    .location-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: start; }
-    .location-copy p {
-      font-size: 0.92rem; line-height: 1.88; color: var(--ink-mute);
-      font-weight: 300; margin-bottom: 1.1rem;
-    }
-    .location-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
-
-    .readout-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      overflow: hidden;
-    }
-    .readout-head {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.9rem 1.4rem;
-      border-bottom: 1px solid var(--line-soft);
-      background: var(--page-deep);
-    }
-    .readout-title {
-      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.14em;
-      color: var(--green); text-transform: uppercase;
-    }
-    .readout-badge {
-      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.12em;
-      background: var(--forest); color: var(--lime);
-      padding: 0.2rem 0.6rem; border-radius: 999px;
-    }
-    .readout-body {
-      padding: 1.6rem 1.5rem; font-family: var(--font-mono);
-      font-size: 0.68rem; line-height: 2; color: var(--ink-mute);
-      letter-spacing: 0.02em;
-    }
-    .readout-body .hi { color: var(--green-deep); font-weight: 600; }
-    .readout-body .ok { color: var(--green); }
-    .readout-body .rule { display: block; color: var(--line); margin: 0.2rem 0; }
-
-    .fact-list {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      overflow: hidden;
-    }
-    .fact-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-      padding: 0.85rem 1.4rem;
-      border-bottom: 1px solid var(--line-soft);
-      transition: background 0.2s;
-    }
-    .fact-row:last-child { border-bottom: none; }
-    .fact-row:hover { background: var(--page-deep); }
-    .fact-key { font-size: 0.78rem; color: var(--ink-mute); }
-    .fact-val { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-soft); font-weight: 500; text-align: right; }
-    .fact-val.accent { color: var(--green-deep); }
-
-    /* ── TRACEABILITY ── */
-    #traceability { padding: 7rem 0; background: var(--page-deep); }
-    .trace-layout { display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start; }
-    .trace-copy p {
-      font-size: 0.92rem; line-height: 1.88; color: var(--ink-mute);
-      font-weight: 300; margin-bottom: 1.1rem;
-    }
-    .trace-copy p:last-of-type { margin-bottom: 0; }
-    .trace-chain { display: flex; flex-direction: column; gap: 0.85rem; }
-    .trace-step {
-      display: flex; align-items: flex-start; gap: 1.2rem;
-      padding: 1.4rem 1.6rem;
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .trace-step:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(18,23,18,0.08); }
-    .trace-num {
-      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.12em;
-      color: var(--green); flex-shrink: 0; width: 1.8rem; padding-top: 0.15rem;
-    }
-    .trace-title { font-size: 0.98rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
-    .trace-desc { font-size: 0.8rem; line-height: 1.68; color: var(--ink-mute); }
-    .trace-tag {
-      margin-top: 0.6rem; display: inline-block;
-      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--green-deep);
-      background: var(--lime-soft); border: 1px solid rgba(62,125,50,0.18);
-      padding: 0.2rem 0.6rem; border-radius: 999px;
-    }
-
-    /* ── TEAM ── */
-    #team { padding: 7rem 0; }
-    .team-head { max-width: 640px; margin-bottom: 3.5rem; }
-    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .team-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md); padding: 1.9rem 1.8rem;
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .team-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(18,23,18,0.08); }
-    .team-avatar {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #edf6dd; border: 1px solid rgba(62,125,50,0.15);
-      display: grid; place-items: center; font-size: 1.15rem; margin-bottom: 1rem;
-    }
-    .team-name { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; }
-    .team-role {
-      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--green); margin-bottom: 0.8rem; display: block;
-    }
-    .team-bio { font-size: 0.8rem; line-height: 1.72; color: var(--ink-mute); }
-
-    /* ── WHY WE BUILT OUR OWN — dark inset panel ── */
-    #why { padding: 1.25rem; }
-    .why-panel {
-      position: relative;
-      background: linear-gradient(160deg, var(--forest) 0%, var(--forest-2) 100%);
-      border-radius: var(--radius-lg); overflow: hidden;
-      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.8rem, 4vw, 4.5rem);
-    }
-    #why-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .why-panel::before {
-      content: '"';
-      position: absolute; left: 0.5rem; top: -3rem;
-      font-weight: 700; font-size: clamp(10rem, 22vw, 19rem); line-height: 1;
-      color: rgba(168,230,60,0.06); pointer-events: none; user-select: none;
-    }
-    .why-wrap { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; text-align: center; }
-    .why-quote {
-      font-size: clamp(1.5rem, 3vw, 2.3rem);
-      font-weight: 700; line-height: 1.28; letter-spacing: -0.01em;
-      color: var(--white); margin-bottom: 2rem;
-    }
-    .why-quote em { font-style: italic; color: var(--lime); }
-    .why-body {
-      font-size: 0.92rem; line-height: 1.88; color: var(--mist); font-weight: 300;
-      max-width: 640px; margin: 0 auto 2.2rem;
-    }
-    .why-attr {
-      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--lime);
-    }
-
-    /* ── CTA — dark inset panel ── */
-    #cta { padding: 0 1.25rem 1.25rem; }
-    .cta-panel {
-      position: relative;
-      background: linear-gradient(140deg, var(--forest-2) 0%, var(--forest) 60%);
-      border-radius: var(--radius-lg); overflow: hidden;
-      padding: clamp(3.5rem, 7vw, 6rem) clamp(1.8rem, 4vw, 4.5rem);
-    }
-    #cta-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .cta-panel::before {
-      content: 'EcoGrow';
-      position: absolute; bottom: -3.5rem; right: -1rem;
-      font-weight: 700;
-      font-size: clamp(8rem, 18vw, 17rem); line-height: 1;
-      color: rgba(168,230,60,0.045); white-space: nowrap; pointer-events: none;
-    }
-    .cta-wrap {
-      position: relative; z-index: 1;
-      max-width: 1200px; margin: 0 auto;
-      display: grid; grid-template-columns: 1fr auto; gap: 4rem; align-items: center;
-    }
-    .cta-h2 {
-      font-size: clamp(2.1rem, 4vw, 3.5rem);
-      font-weight: 700; letter-spacing: -0.03em; line-height: 1.06;
-      color: var(--white); margin-bottom: 1.1rem;
-    }
-    .cta-h2 em { font-style: italic; color: var(--lime); }
-    .cta-sub {
-      font-size: 0.92rem; line-height: 1.82; color: var(--mist);
-      max-width: 480px; font-weight: 300;
-    }
-    .cta-buttons { display: flex; flex-direction: column; gap: 0.75rem; flex-shrink: 0; min-width: 220px; }
-    .btn-lime-full {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
-      background: var(--lime); color: var(--forest);
-      font-size: 0.86rem; font-weight: 600;
-      text-decoration: none; padding: 0.95rem 2rem; border-radius: 999px;
-      transition: filter 0.2s, transform 0.2s;
-    }
-    .btn-lime-full:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-outline-cta {
-      display: block; text-align: center;
-      border: 1px solid rgba(244,248,238,0.28); color: var(--mist);
-      font-size: 0.86rem; font-weight: 500;
-      text-decoration: none; padding: 0.92rem 2rem; border-radius: 999px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .btn-outline-cta:hover { border-color: rgba(244,248,238,0.6); color: var(--white); }
-
-    /* ── FOOTER ── */
-    footer { background: var(--page); padding: 4.5rem 0 2rem; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    .footer-top {
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
-      padding-bottom: 2.8rem;
-      border-bottom: 1px solid var(--line-soft);
-      margin-bottom: 1.6rem;
-    }
-    .footer-brand-wrap { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; text-decoration: none; }
-    .footer-brand-wrap img { width: 34px; height: 34px; object-fit: contain; }
-    .footer-brand-wrap strong { font-weight: 700; font-size: 1rem; color: var(--ink); }
-    .footer-tagline { font-size: 0.8rem; line-height: 1.78; color: var(--ink-mute); max-width: 28ch; }
-    .footer-col-head {
-      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--green); margin-bottom: 1.1rem;
-    }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-    .footer-links a { font-size: 0.82rem; color: var(--ink-mute); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--ink); }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    .footer-copy { font-size: 0.72rem; color: var(--ink-mute); }
-    .footer-contact {
-      font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-mute);
-      text-decoration: none; transition: color 0.2s;
-    }
-    .footer-contact:hover { color: var(--green); }
-
-    /* ── SCROLL REVEAL ── */
-    .r { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .r.in { opacity: 1; transform: none; }
-    .d1 { transition-delay: 0.1s; }
-    .d2 { transition-delay: 0.2s; }
-    .d3 { transition-delay: 0.3s; }
-    .d4 { transition-delay: 0.4s; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 1100px) {
-      .produce-layout { grid-template-columns: 1fr; gap: 3rem; }
-      .produce-grid { grid-template-columns: 1fr 1fr; }
-      .ops-grid { grid-template-columns: 1fr; }
-      .location-layout { grid-template-columns: 1fr; gap: 3rem; }
-      .location-stats { grid-template-columns: 1fr 1fr 1fr; }
-      .trace-layout { grid-template-columns: 1fr; gap: 3rem; }
-      .team-grid { grid-template-columns: 1fr 1fr; }
-      .cta-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
-      .cta-buttons { flex-direction: row; min-width: 0; }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 860px) {
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: flex; }
-    }
-    @media (max-width: 768px) {
-      nav { padding: 0.9rem 1rem; }
-      #hero { padding: 4.6rem 0.8rem 0.8rem; }
-      .hero-panel { padding: 2.5rem 1.6rem; gap: 1.8rem; }
-      #produce, #operations, #location, #traceability, #team { padding: 5rem 0; }
-      #why, #cta { padding-left: 0.8rem; padding-right: 0.8rem; }
-      .produce-grid { grid-template-columns: 1fr; }
-      .location-stats { grid-template-columns: 1fr; }
-      .team-grid { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; }
-      .cta-buttons { flex-direction: column; }
-      .section-wrap, .produce-wrap, .location-wrap, .footer-inner { padding: 0 1.4rem; }
-    }
-    @media (max-width: 480px) {
-      .location-stats { grid-template-columns: 1fr; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .r { opacity: 1; transform: none; transition: none; }
-      .hero-kicker::before { animation: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The farm — EcoGrow Farms</title>
+<meta name="description" content="375 hectares in Ede, Osun State: what we grow, how we farm it, and the records that follow every batch from seed to invoice.">
+<meta name="theme-color" content="#0f1f18">
+<link rel="icon" type="image/svg+xml" href="/Images/ecogrow-farms-icon-logo.svg">
+<link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ═══ NAV ═══ -->
-<nav id="nav">
-  <a href="/" class="nav-brand">
-    <img src="/Images/ecogrow-farms-icon-logo.svg" alt="EcoGrow Farms" class="nav-brand-img">
-    <div class="nav-brand-wordmark">
-      <strong>EcoGrow Farms</strong>
-      <span>Limited</span>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="/farm.html">The Farm</a></li>
-    <li><a href="/products.html">Products</a></li>
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/insights.html">Insights</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="/contact.html" class="nav-cta">Get in touch <span class="arr">→</span></a>
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<header class="masthead" id="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="/">
+      <img src="/Images/ecogrow-farms-icon-logo.svg" alt="" width="34" height="34">
+      <b>EcoGrow Farms</b>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/farm.html" aria-current="page">The farm</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/insights.html">Insights</a></li>
+      </ul>
+    </nav>
+    <a class="nav-act" href="/contact.html">Contact us</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="masthead">Menu</button>
   </div>
-</nav>
+</header>
 
-<div class="drawer" id="drawer">
-  <button class="drawer-close" id="drawer-close" aria-label="Close menu">✕</button>
-  <a href="/farm.html">The Farm</a>
-  <a href="/products.html">Products</a>
-  <a href="/about.html">About</a>
-  <a href="/insights.html">Insights</a>
-  <a href="/contact.html">Get in touch</a>
-</div>
+<main id="main">
 
-
-<!-- ═══ PAGE HERO ═══ -->
-<section id="hero">
-  <div class="hero-panel">
-    <canvas id="hero-dots"></canvas>
-
-    <div class="hero-top">
-      <div class="hero-kicker">The Farm</div>
-      <h1 class="hero-h1">Real land. Real harvest.<br><em>Real stakes.</em></h1>
-    </div>
-
-    <div class="hero-bottom">
-      <div class="hero-bottom-copy">
-        <p>EcoGrow Farms is not a technology company that named itself after agriculture. We operate land in Nigeria — growing food, managing labour, navigating seasonal risk, and living the daily reality of African agribusiness.</p>
-        <p>That reality is what drove us to build our own intelligence tools. No software on the market was designed for African soil, African weather patterns, or the African smallholder. So we built it ourselves — and opened it to the world.</p>
-      </div>
-      <div class="loc-bar">
-        <span class="loc-chip lime">Nigeria</span>
-        <span class="loc-chip lime">Ede · Osun State</span>
-        <span class="loc-chip">Est. 2019</span>
-        <span class="loc-chip lime">Active · Ede farm</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ WHAT WE GROW ═══ -->
-<section id="produce">
-  <canvas id="produce-dots"></canvas>
-  <div class="section-wrap produce-wrap">
-    <div class="produce-layout">
-      <div class="produce-copy r">
-        <div class="s-label">What We Grow</div>
-        <h2 class="s-h2">Crops chosen for <em>climate fit</em><br>and market demand.</h2>
-        <p>
-          Our crop selection is not arbitrary. Every variety is matched to the soil type, rainfall profile, and market access conditions of our Ede, Osun State farm and the wider southwest production corridor.
-        </p>
-        <p>
-          Crop rotation, intercropping, and cover cropping schedules are set by CropSentinel modelling — which evaluates historical yield data, NDVI trends, and soil readings from SoilPulse to determine what goes where, each season.
-        </p>
-      </div>
-      <div class="produce-grid r d2">
-        <div class="grow-card">
-          <div class="grow-card-icon">🌽</div>
-          <div class="grow-card-name">Maize</div>
-          <p class="grow-card-note">Our highest-volume staple. Drought-tolerant varieties planted on the Ede, Osun State farm. Primary grain source for institutional buyers and feed markets.</p>
-          <span class="grow-card-season">Apr – Aug · Nov – Feb</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🍅</div>
-          <div class="grow-card-name">Tomatoes</div>
-          <p class="grow-card-note">Roma and cherry varieties on drip irrigation. Price-sensitive — HarvestIQ determines our sell window. Supplied to urban wholesale hubs and processors.</p>
-          <span class="grow-card-season">Oct – Jan</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🌶</div>
-          <div class="grow-card-name">Peppers</div>
-          <p class="grow-card-note">Tatase and Shombo varieties for fresh and dried markets. High-margin relative to maize. Exported to processors and spice packers.</p>
-          <span class="grow-card-season">Oct – Dec</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🥬</div>
-          <div class="grow-card-name">Leafy Vegetables</div>
-          <p class="grow-card-note">Ugu (fluted pumpkin) and Ugwu for peri-urban markets. Fast-cycling; grown in rotation between major crop harvests.</p>
-          <span class="grow-card-season">Year-round</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🟤</div>
-          <div class="grow-card-name">Cassava</div>
-          <p class="grow-card-note">TMS and IITA improved varieties. 12–18 month cycle. Primary buyers are starch processors and garri producers. Long-cycle crop provides production stability.</p>
-          <span class="grow-card-season">18-month cycle</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🫘</div>
-          <div class="grow-card-name">Soybeans</div>
-          <p class="grow-card-note">Dual-purpose: grain for processors, and nitrogen-fixing rotation crop that reduces fertiliser inputs on the following maize cycle. Ede farm rotation crop.</p>
-          <span class="grow-card-season">Jun – Oct</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🐔</div>
-          <div class="grow-card-name">Poultry</div>
-          <p class="grow-card-note">Layer and broiler operations integrated on-farm. Feed sourced from our own maize harvest. Manure diverted to compost programme, closing the input loop.</p>
-          <span class="grow-card-season">Continuous cycle</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🌱</div>
-          <div class="grow-card-name">Cover Crops</div>
-          <p class="grow-card-note">Mucuna, cowpea, and lablab rotated between cash crop seasons. Soil restoration programme informed by SoilPulse NPK readings between cycles.</p>
-          <span class="grow-card-season">Rotation-scheduled</span>
-        </div>
-        <div class="grow-card">
-          <div class="grow-card-icon">🌻</div>
-          <div class="grow-card-name">Sesame</div>
-          <p class="grow-card-note">Drought-resilient export crop grown on well-drained Ede parcels. Exported via commodity aggregators to processors. Low-input, high-margin.</p>
-          <span class="grow-card-season">May – Sep</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ OPERATIONS ═══ -->
-<section id="operations">
-  <div class="section-wrap">
-    <div class="ops-head r">
-      <div class="s-label">How We Farm</div>
-      <h2 class="s-h2">Four pillars. <em>Every decision</em><br>backed by data.</h2>
-      <p class="s-sub">Each operational area on the farm is paired to an intelligence product. The software was not bolted on — it grew out of solving our own problems.</p>
-    </div>
-    <div class="ops-grid">
-
-      <div class="op-card r" data-mark="C">
-        <div class="op-card-top">
-          <div class="op-icon">🌱</div>
-          <div>
-            <div class="op-title">Precision Cultivation</div>
-            <span class="op-powered">Powered by CropSentinel</span>
-          </div>
-        </div>
-        <p class="op-desc">
-          Variety selection, planting density, input programme, and harvest timing are all driven by data. CropSentinel fuses Sentinel-2 NDVI imagery with our IoT field sensors to give us a 6–8 week forward view of how each field block is performing — before a problem becomes visible on the ground.
-        </p>
-        <ul class="op-bullets">
-          <li>WEMA drought-tolerant maize varieties, season-matched</li>
-          <li>Field blocks individually monitored, not treated as one unit</li>
-          <li>NDVI anomaly flags trigger intervention before loss</li>
-          <li>Satellite pass + daily sensor reading, continuous pipeline</li>
-        </ul>
-      </div>
-
-      <div class="op-card r d1" data-mark="W">
-        <div class="op-card-top">
-          <div class="op-icon">💧</div>
-          <div>
-            <div class="op-title">Climate-Smart Water Use</div>
-            <span class="op-powered">Powered by IrrigateAI + SoilPulse</span>
-          </div>
-        </div>
-        <p class="op-desc">
-          We do not irrigate by calendar. IrrigateAI combines satellite evapotranspiration data, 7-day weather forecasts, and SoilPulse volumetric water content readings to generate a daily drip schedule for each zone. The result: less water used, less energy spent, and less waterlogging stress on root systems.
-        </p>
-        <ul class="op-bullets">
-          <li>Daily AI irrigation schedule per field zone</li>
-          <li>SoilPulse moisture sensors at 15cm and 30cm depth</li>
-          <li>Drip controller API integration — no manual valve operation</li>
-          <li>Water use logged for SON and buyer compliance reporting</li>
-        </ul>
-      </div>
-
-      <div class="op-card r d2" data-mark="P">
-        <div class="op-card-top">
-          <div class="op-icon">📦</div>
-          <div>
-            <div class="op-title">Post-Harvest &amp; Distribution</div>
-            <span class="op-powered">Powered by HarvestIQ</span>
-          </div>
-        </div>
-        <p class="op-desc">
-          Post-harvest loss in Nigeria can reach 30–50% of crop value. We structured grading at harvest, cold-chain handling for perishables, and let HarvestIQ price signals determine when and where to sell — not urgency or proximity to the nearest market road.
-        </p>
-        <ul class="op-bullets">
-          <li>Structured grading: Grade A / B / feed-grade at harvest</li>
-          <li>Temperature-logged transport for tomatoes and peppers</li>
-          <li>HarvestIQ alerts when regional price spread is actionable</li>
-          <li>Documented dispatch records for buyer traceability</li>
-        </ul>
-      </div>
-
-      <div class="op-card r d3" data-mark="T">
-        <div class="op-card-top">
-          <div class="op-icon">📋</div>
-          <div>
-            <div class="op-title">Traceability &amp; Compliance</div>
-            <span class="op-powered">Digital production records</span>
-          </div>
-        </div>
-        <p class="op-desc">
-          Every input applied, every irrigation event, every harvest batch, and every dispatch movement is digitally recorded. Our documentation pipeline is aligned with SON and NAQS standards — and structured to meet EU and UK Deforestation Regulation supply-chain requirements that international buyers increasingly demand.
-        </p>
-        <ul class="op-bullets">
-          <li>Batch-level production logs from seed to dispatch</li>
-          <li>SON/NAQS-aligned documentation templates</li>
-          <li>GPS-tagged field polygon records per crop block</li>
-          <li>Buyer-facing traceability portal (in development)</li>
-        </ul>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ LOCATION & LAND ═══ -->
-<section id="location">
-  <canvas id="location-dots"></canvas>
-  <div class="section-wrap location-wrap">
-    <div class="location-layout">
-
-      <div class="r">
-        <div class="readout-card">
-          <div class="readout-head">
-            <span class="readout-title">Field Polygon · Ede Farm Site</span>
-            <span class="readout-badge">ACTIVE</span>
-          </div>
-          <div class="readout-body">
-            <span class="hi">SITE_ID</span> EGF-EDE-01<br>
-            <span class="hi">STATE</span> Ede · Osun State<br>
-            <span class="hi">LGA</span> Ede LGA<br>
-            <span class="hi">COORDS</span> <span class="ok">7.74°N · 4.44°E</span>
-            <span class="rule">──────────────────────────</span>
-            <span class="hi">ZONE A</span> Maize · <span class="ok">●</span> 847 polys · 214 ha<br>
-            <span class="hi">ZONE B</span> Tomato / Pepper · <span class="ok">●</span> 93 ha<br>
-            <span class="hi">ZONE C</span> Cassava · <span class="ok">●</span> 68 ha<br>
-            <span class="hi">ZONE D</span> Poultry + cover crop
-            <span class="rule">──────────────────────────</span>
-            <span class="hi">NDVI</span> Zones 4-C, 4-D anomaly ▲<br>
-            <span class="hi">ALERT</span> CropSentinel → <span class="ok">2,841 SMS sent</span><br>
-            <span class="hi">SENSOR</span> SoilPulse nodes <span class="ok">●</span> 41 active
-          </div>
-        </div>
-        <div class="location-stats">
-          <div class="stat-card">
-            <div class="stat-val">375<span> ha</span></div>
-            <div class="stat-label">total cultivated area</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">847</div>
-            <div class="stat-label">field polygons monitored</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-val">41</div>
-            <div class="stat-label">SoilPulse nodes active</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="location-copy r d1">
-        <div class="s-label">Location &amp; Land</div>
-        <h2 class="s-h2">Ede farm. <em>One data</em><br>pipeline.</h2>
-        <p>
-          Our farm is located in Ede, Osun State, Nigeria — within a southwest production corridor with access to regional markets, road links, and a reliable base for field operations.
-        </p>
-        <p>
-          CropSentinel is piloted across southwest states in Nigeria, giving our team a practical environment to test models across different soil, rainfall, and crop-management conditions.
-        </p>
-        <div class="fact-list">
-          <div class="fact-row">
-            <span class="fact-key">Primary site</span>
-            <span class="fact-val accent">Ede · Osun State</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Secondary site</span>
-            <span class="fact-val">Southwest Nigeria</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Agro-ecological zone</span>
-            <span class="fact-val">Southwest rainforest-savanna transition</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Total cultivated area</span>
-            <span class="fact-val accent">~600 ha managed from Ede</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Rainfall (Ede)</span>
-            <span class="fact-val">1,200 – 1,500 mm / year</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Irrigation source</span>
-            <span class="fact-val">Borehole + surface water</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Soil type (primary)</span>
-            <span class="fact-val">Sandy loam · laterite subsoil</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-key">Certifications</span>
-            <span class="fact-val accent">SON-registered · NAQS-filed</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ TRACEABILITY ═══ -->
-<section id="traceability">
-  <div class="section-wrap">
-    <div class="trace-layout">
-
-      <div class="trace-copy r">
-        <div class="s-label">Traceability</div>
-        <h2 class="s-h2">From field <em>to invoice</em>,<br>documented.</h2>
-        <p>
-          Serious institutional buyers — UN agencies, export processors, government procurement — require a documented chain of custody. We built our traceability system before we had those buyers, because building the infrastructure after the relationship is too late.
-        </p>
-        <p>
-          The same digital records that run our farm operations produce the compliance documentation that institutional and export customers need. No re-entry, no manual compilation.
-        </p>
-      </div>
-
-      <div class="trace-chain r d2">
-        <div class="trace-step">
-          <span class="trace-num">01</span>
-          <div>
-            <div class="trace-title">Seed &amp; Input Registration</div>
-            <p class="trace-desc">Every input — seed lot, fertiliser batch, pesticide — is logged with supplier, quantity, application date, and GPS field coordinates before it enters the ground.</p>
-            <span class="trace-tag">Batch ID assigned</span>
-          </div>
-        </div>
-        <div class="trace-step">
-          <span class="trace-num">02</span>
-          <div>
-            <div class="trace-title">In-Season Monitoring Log</div>
-            <p class="trace-desc">CropSentinel and SoilPulse generate a continuous timestamped record of field conditions, irrigation events, and alerts issued — forming the audit trail through the growing season.</p>
-            <span class="trace-tag">Auto-generated via IoT</span>
-          </div>
-        </div>
-        <div class="trace-step">
-          <span class="trace-num">03</span>
-          <div>
-            <div class="trace-title">Harvest Documentation</div>
-            <p class="trace-desc">Harvest date, field block, grader name, weight, grade, and moisture reading are recorded per batch at the point of harvest. Each batch carries a scannable ID from this point forward.</p>
-            <span class="trace-tag">Physical QR tag + digital record</span>
-          </div>
-        </div>
-        <div class="trace-step">
-          <span class="trace-num">04</span>
-          <div>
-            <div class="trace-title">Storage &amp; Cold Chain</div>
-            <p class="trace-desc">Temperature and humidity are logged in storage and transport for perishables. Entry and exit timestamps recorded for each storage bay. Transport vehicle and driver ID attached to batch record.</p>
-            <span class="trace-tag">Temperature-logged</span>
-          </div>
-        </div>
-        <div class="trace-step">
-          <span class="trace-num">05</span>
-          <div>
-            <div class="trace-title">Dispatch &amp; Buyer Record</div>
-            <p class="trace-desc">Dispatch documentation — quantity, destination, buyer reference, vehicle — closes the batch record. Buyers can request a full traceability PDF from seed to delivery against any batch ID.</p>
-            <span class="trace-tag">SON / NAQS aligned</span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ TEAM ═══ -->
-<section id="team">
-  <div class="section-wrap">
-    <div class="team-head r">
-      <div class="s-label">The Team</div>
-      <h2 class="s-h2">The people who <em>run the farm</em><br>and built the tools.</h2>
-      <p class="s-sub">EcoGrow is not managed from a city. The people who built our intelligence products are the same people who walk the fields, talk to the labourers, and deal with the reality of a failed irrigation pump at 5 a.m.</p>
-    </div>
-    <div class="team-grid">
-
-      <div class="team-card r d1">
-        <div class="team-avatar">👩🏽‍💻</div>
-        <div class="team-name">Head of Data Science</div>
-        <span class="team-role">ML &amp; Remote Sensing</span>
-        <p class="team-bio">Builds and maintains the LSTM ensemble models behind CropSentinel. Former IITA research fellow. Combines remote sensing expertise with an obsession for African crop stress data.</p>
-      </div>
-
-      <div class="team-card r d2">
-        <div class="team-avatar">👨🏿‍🔬</div>
-        <div class="team-name">Head of Agronomy</div>
-        <span class="team-role">Field Operations</span>
-        <p class="team-bio">Runs day-to-day field operations across both sites. Agronomist by training, data convert by necessity. Interprets CropSentinel and SoilPulse outputs and translates them into field action.</p>
-      </div>
-
-      <div class="team-card r d3">
-        <div class="team-avatar">👩🏾‍💼</div>
-        <div class="team-name">Head of Partnerships</div>
-        <span class="team-role">Institutional &amp; Commercial</span>
-        <p class="team-bio">Manages relationships with humanitarian agencies, government ministries, and agri-insurance partners. Former USAID supply-chain programme manager.</p>
-      </div>
-
-      <div class="team-card r d4">
-        <div class="team-avatar">👨🏽‍🔧</div>
-        <div class="team-name">Head of IoT Infrastructure</div>
-        <span class="team-role">Hardware &amp; Connectivity</span>
-        <p class="team-bio">Designs and deploys the SoilPulse sensor network. Builds low-power LoRaWAN infrastructure that operates in areas with no GSM. Former embedded systems engineer.</p>
-      </div>
-
-      <div class="team-card r d4">
-        <div class="team-avatar">👩🏿‍📊</div>
-        <div class="team-name">Head of Finance &amp; Compliance</div>
-        <span class="team-role">Finance &amp; Regulatory</span>
-        <p class="team-bio">Manages farm financial operations, SON and NAQS compliance filings, and the documentation pipeline that supports institutional procurement. CPA, previously with Deloitte Nigeria.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ WHY WE BUILT OUR OWN ═══ -->
-<section id="why">
-  <div class="why-panel">
-    <canvas id="why-dots"></canvas>
-    <div class="why-wrap">
-      <p class="why-quote r">
-        "No software on the market was built for <em>African soil</em>, African weather, or the African smallholder. So we built it ourselves."
-      </p>
-      <p class="why-body r d1">
-        In 2021, after two consecutive seasons of preventable losses — a tomato crop lost to early blight we didn't detect in time, and a maize block that failed in a drought we had no 6-week warning of — we concluded that the tools we needed did not exist. Every precision agriculture platform on the market was calibrated for US Midwest or European conditions, priced for large commercial farms, and assumed infrastructure that does not exist in rural Nigeria. We started building CropSentinel for ourselves. When it worked on our farm, we opened it to others.
-      </p>
-      <div class="why-attr r d2">— EcoGrow Farms, founded on the problem</div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══ CTA ═══ -->
-<section id="cta">
-  <div class="cta-panel">
-    <canvas id="cta-dots"></canvas>
-    <div class="cta-wrap">
+  <section class="hero">
+    <div class="shell hero-grid">
       <div>
-        <h2 class="cta-h2 r">The farm is proof.<br><em>The software</em> is the product.</h2>
-        <p class="cta-sub r d1">If you want to procure our produce, partner on our products, or simply understand how we built what we built — we want to hear from you.</p>
+        <h1>375 hectares in Ede, and every decision on them is written down.</h1>
+        <p class="hero-lede">We operate land in Osun State: growing food, managing labour, carrying seasonal risk. That reality is what drove us to build our own intelligence tools, and it is still what tests them every season.</p>
+        <div class="actions">
+          <a class="btn" href="/products.html">What we built from it</a>
+          <a class="btn-quiet" href="/contact.html">Procurement enquiries</a>
+        </div>
       </div>
-      <div class="cta-buttons r d2">
-        <a href="/contact.html" class="btn-lime-full">Start a conversation <span>→</span></a>
-        <a href="/products.html" class="btn-outline-cta">See our products</a>
+
+      <table class="ledger">
+        <caption>Site EGF-EDE-01</caption>
+        <tbody>
+          <tr><th scope="row">State</th><td>Ede, Osun State</td></tr>
+          <tr><th scope="row">Local government area</th><td>Ede LGA</td></tr>
+          <tr><th scope="row">Coordinates</th><td>7.74°N, 4.44°E</td></tr>
+          <tr><th scope="row">Established</th><td>2019</td></tr>
+          <tr><th scope="row">Cultivated area</th><td>375 ha</td></tr>
+          <tr><th scope="row">Field polygons monitored</th><td>847</td></tr>
+          <tr><th scope="row">SoilPulse nodes active</th><td>41</td></tr>
+          <tr><th scope="row">Open NDVI anomaly</th><td class="is-flag">Zones 4-C, 4-D</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band-sunk">
+    <div class="shell">
+      <h2>What we grow, and when</h2>
+      <p class="band-intro">Crop selection is not arbitrary. Every variety is matched to the soil type, rainfall profile and market access of the Ede farm and the wider southwest corridor. Rotation, intercropping and cover-crop schedules are set from historical yield data, NDVI trends and soil readings.</p>
+
+      <div class="matrix-scroll">
+        <table class="matrix">
+          <caption>Nine crops on rotation at the Ede site.</caption>
+          <thead>
+            <tr><th scope="col">Crop</th><th scope="col">Varieties and role</th><th scope="col">Window</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Maize</th>
+              <td>Our highest-volume staple. Drought-tolerant WEMA varieties. Primary grain source for institutional buyers and feed markets.</td>
+              <td>Apr–Aug, Nov–Feb</td>
+            </tr>
+            <tr>
+              <th scope="row">Tomatoes</th>
+              <td>Roma and cherry varieties on drip irrigation. Price-sensitive, so HarvestIQ sets the sell window. Supplied to urban wholesale hubs and processors.</td>
+              <td>Oct–Jan</td>
+            </tr>
+            <tr>
+              <th scope="row">Peppers</th>
+              <td>Tatase and Shombo for fresh and dried markets. Higher margin than maize. Sold to processors and spice packers.</td>
+              <td>Oct–Dec</td>
+            </tr>
+            <tr>
+              <th scope="row">Leafy vegetables</th>
+              <td>Ugu and ugwu for peri-urban markets. Fast-cycling, grown in rotation between major harvests.</td>
+              <td>Year-round</td>
+            </tr>
+            <tr>
+              <th scope="row">Cassava</th>
+              <td>TMS and IITA improved varieties. Primary buyers are starch processors and garri producers. The long cycle gives us production stability.</td>
+              <td>18-month cycle</td>
+            </tr>
+            <tr>
+              <th scope="row">Soybeans</th>
+              <td>Dual purpose: grain for processors, and a nitrogen-fixing rotation crop that cuts fertiliser on the following maize cycle.</td>
+              <td>Jun–Oct</td>
+            </tr>
+            <tr>
+              <th scope="row">Poultry</th>
+              <td>Layer and broiler operations integrated on-farm. Feed comes from our own maize. Manure goes to the compost programme, closing the input loop.</td>
+              <td>Continuous</td>
+            </tr>
+            <tr>
+              <th scope="row">Cover crops</th>
+              <td>Mucuna, cowpea and lablab between cash-crop seasons. The soil restoration programme is scheduled from NPK readings between cycles.</td>
+              <td>Between cycles</td>
+            </tr>
+            <tr>
+              <th scope="row">Sesame</th>
+              <td>Drought-resilient export crop on well-drained parcels. Sold through commodity aggregators to processors. Low input, high margin.</td>
+              <td>May–Sep</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="band">
+    <div class="shell">
+      <h2>How we farm it</h2>
+      <p class="band-intro">Four operational areas, each paired to an intelligence product. The software was not bolted on; it grew out of solving these four problems.</p>
 
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
+      <ul class="entries" style="margin-top:var(--s7)">
+        <li>
+          <h3>Precision cultivation</h3>
+          <p>Variety selection, planting density, input programme and harvest timing all run on data. CropSentinel fuses Sentinel-2 NDVI imagery with field sensors to give a six to eight week forward view of how each block is performing, before a problem is visible on the ground.</p>
+          <ul class="prose" style="margin-top:var(--s3);margin-left:var(--s5)">
+            <li>WEMA drought-tolerant maize varieties, season-matched</li>
+            <li>Blocks monitored individually, not treated as one unit</li>
+            <li>NDVI anomaly flags trigger intervention before loss</li>
+            <li>Satellite pass plus daily sensor reading, one continuous pipeline</li>
+          </ul>
+          <span class="entry-meta">Runs on CropSentinel</span>
+        </li>
+        <li>
+          <h3>Climate-smart water use</h3>
+          <p>We do not irrigate by calendar. IrrigateAI combines satellite evapotranspiration, seven-day forecasts and volumetric water content readings into a daily drip schedule per zone. Less water, less energy, and less waterlogging stress on roots.</p>
+          <ul class="prose" style="margin-top:var(--s3);margin-left:var(--s5)">
+            <li>A daily schedule per field zone</li>
+            <li>Moisture sensors at 15 cm and 30 cm depth</li>
+            <li>Drip controller API integration, no manual valve operation</li>
+            <li>Water use logged for SON and buyer compliance reporting</li>
+          </ul>
+          <span class="entry-meta">Runs on IrrigateAI and SoilPulse</span>
+        </li>
+        <li>
+          <h3>Post-harvest and distribution</h3>
+          <p>Post-harvest loss in Nigeria can reach 30–50% of crop value. We grade at harvest, handle perishables on a documented cold chain, and let price signals decide when and where to sell, rather than urgency or proximity to the nearest market road.</p>
+          <ul class="prose" style="margin-top:var(--s3);margin-left:var(--s5)">
+            <li>Structured grading into Grade A, Grade B and feed grade at harvest</li>
+            <li>Temperature-logged transport for tomatoes and peppers</li>
+            <li>Alerts when a regional price spread becomes actionable</li>
+            <li>Documented dispatch records for buyer traceability</li>
+          </ul>
+          <span class="entry-meta">Runs on HarvestIQ</span>
+        </li>
+        <li>
+          <h3>Traceability and compliance</h3>
+          <p>Every input applied, every irrigation event, every harvest batch and every dispatch movement is recorded digitally. The documentation pipeline is aligned to SON and NAQS standards, and structured for the EU and UK deforestation rules that international buyers increasingly require.</p>
+          <ul class="prose" style="margin-top:var(--s3);margin-left:var(--s5)">
+            <li>Batch-level production logs from seed to dispatch</li>
+            <li>SON and NAQS aligned documentation templates</li>
+            <li>GPS-tagged field polygon records per crop block</li>
+            <li>Buyer-facing traceability portal, in development</li>
+          </ul>
+          <span class="entry-meta">Feeds OriginProof dossiers</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-sunk">
+    <div class="shell split">
+      <div class="prose">
+        <h2>The land itself</h2>
+        <p>The farm sits in Ede, Osun State, inside a southwest production corridor with access to regional markets, road links and a reliable base for field operations.</p>
+        <p>CropSentinel is piloted across southwest states from here, which gives the team a practical environment to test models against different soil, rainfall and crop-management conditions rather than one site’s worth of weather.</p>
+      </div>
+      <table class="ledger">
+        <caption>Land and conditions</caption>
+        <tbody>
+          <tr><th scope="row">Primary site</th><td>Ede, Osun State</td></tr>
+          <tr><th scope="row">Pilot footprint</th><td>Southwest Nigeria</td></tr>
+          <tr><th scope="row">Agro-ecological zone</th><td>Rainforest–savanna transition</td></tr>
+          <tr><th scope="row">Cultivated at this site</th><td>375 ha</td></tr>
+          <tr><th scope="row">Total under management</th><td>~600 ha</td></tr>
+          <tr><th scope="row">Rainfall</th><td>1,200–1,500 mm / year</td></tr>
+          <tr><th scope="row">Irrigation source</th><td>Borehole and surface water</td></tr>
+          <tr><th scope="row">Primary soil</th><td>Sandy loam, laterite subsoil</td></tr>
+          <tr><th scope="row">Certifications</th><td>SON-registered, NAQS-filed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dark-band">
+    <div class="shell">
+      <h2>From field to invoice, documented</h2>
+      <p class="band-intro">Institutional buyers, UN agencies, export processors and government procurement all require a documented chain of custody. We built ours before we had those buyers, because building it after the relationship starts is too late. The same records that run the farm produce the compliance documentation, with no re-entry and no manual compilation.</p>
+      <ol class="sequence sequence-5">
+        <li>
+          <h3>Seed and input registration</h3>
+          <p>Every seed lot, fertiliser batch and pesticide is logged with supplier, quantity, application date and GPS field coordinates before it enters the ground. A batch ID is assigned here.</p>
+        </li>
+        <li>
+          <h3>In-season monitoring log</h3>
+          <p>Satellite and sensor data generate a continuous timestamped record of field conditions, irrigation events and alerts issued, which becomes the audit trail through the season.</p>
+        </li>
+        <li>
+          <h3>Harvest documentation</h3>
+          <p>Harvest date, field block, grader, weight, grade and moisture reading are recorded per batch at the point of harvest. Each batch carries a scannable tag from here on.</p>
+        </li>
+        <li>
+          <h3>Storage and cold chain</h3>
+          <p>Temperature and humidity are logged in storage and transport for perishables, with entry and exit timestamps per bay, and vehicle and driver attached to the batch record.</p>
+        </li>
+        <li>
+          <h3>Dispatch and buyer record</h3>
+          <p>Quantity, destination, buyer reference and vehicle close the batch record. A buyer can request a full traceability document, seed to delivery, against any batch ID.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell">
+      <figure class="pullquote">
+        <blockquote>The farm is the proof. The software is the product.</blockquote>
+        <figcaption>Why we still plant, grade and dispatch ourselves</figcaption>
+      </figure>
+      <div class="prose">
+        <p>In 2021, after two consecutive seasons of preventable losses, a tomato crop lost to early blight we did not detect in time and a maize block that failed in a drought we had no warning of, we concluded the tools we needed did not exist. Every precision agriculture platform on the market was calibrated for the US Midwest or Europe, priced for large commercial farms, and assumed infrastructure that rural Nigeria does not have. We started building CropSentinel for ourselves, and opened it to others once it worked here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-sunk">
+    <div class="shell close-grid">
       <div>
-        <a href="/" class="footer-brand-wrap">
-          <img src="/Images/ecogrow-farms-icon-logo.svg" alt="EcoGrow Farms">
-          <strong>EcoGrow Farms Limited</strong>
-        </a>
-        <p class="footer-tagline">Nigerian agribusiness with its own intelligence layer. Growing food. Building software. Feeding better decisions.</p>
+        <h2>Produce, partnership, or just curiosity</h2>
+        <p class="band-intro">If you want to buy our produce, partner on the products, or understand how we built what we built, we want to hear from you.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/contact.html">Start a conversation</a>
+        <a class="btn-quiet" href="/products.html">See our products</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="/Images/ecogrow-farms-icon-logo.svg" alt="" width="32" height="32">
+          <b>EcoGrow Farms Limited</b>
+        </div>
+        <p>A farm in Ede, Osun State, that builds the intelligence tools African agriculture was never designed for.</p>
       </div>
       <div>
-        <div class="footer-col-head">Products</div>
-        <ul class="footer-links">
+        <h2>Products</h2>
+        <ul>
           <li><a href="/products.html#cropsentinel">CropSentinel</a></li>
           <li><a href="/products.html#soilpulse">SoilPulse</a></li>
           <li><a href="/products.html#harvestiq">HarvestIQ</a></li>
+          <li><a href="/products.html#floodsentinel">FloodSentinel</a></li>
+          <li><a href="/products.html#originproof">OriginProof</a></li>
+          <li><a href="/products.html#fieldmap">FieldMap</a></li>
           <li><a href="/products.html#irrigateai">IrrigateAI</a></li>
         </ul>
       </div>
       <div>
-        <div class="footer-col-head">Company</div>
-        <ul class="footer-links">
-          <li><a href="/farm.html">The Farm</a></li>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/farm.html">The farm</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/insights.html">Insights</a></li>
           <li><a href="/contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <div class="footer-col-head">Legal</div>
-        <ul class="footer-links">
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Use</a></li>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">© 2026 EcoGrow Farms Limited. All rights reserved.</p>
-      <a href="mailto:info@ecogrowfarms.com" class="footer-contact">info@ecogrowfarms.com</a>
+    <div class="foot-end">
+      <p>© 2026 EcoGrow Farms Limited</p>
+      <p><a href="mailto:info@ecogrowfarms.com">info@ecogrowfarms.com</a></p>
     </div>
   </div>
 </footer>
 
-
-<script>
-  // Mobile drawer
-  const hamburger = document.getElementById('hamburger');
-  const drawer = document.getElementById('drawer');
-  const drawerClose = document.getElementById('drawer-close');
-  if (hamburger && drawer) {
-    const closeDrawer = () => {
-      drawer.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    };
-    const openDrawer = () => {
-      drawer.classList.add('open');
-      hamburger.setAttribute('aria-expanded', 'true');
-    };
-    hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
-    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
-    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 860) closeDrawer(); });
-  }
-
-  // Scroll reveal
-  const els = document.querySelectorAll('.r');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  els.forEach(el => obs.observe(el));
-
-  // Particle scatter — gaussian dot clusters
-  function gauss() {
-    let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  function scatter(canvasId, clusters, color, dotAlpha) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
-    const draw = () => {
-      const parent = canvas.parentElement;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = parent.clientWidth, h = parent.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      clusters.forEach(c => {
-        const cx = c.x * w, cy = c.y * h;
-        const sx = c.spread * Math.min(w, 900), sy = c.spread * Math.min(h, 900);
-        for (let i = 0; i < c.n; i++) {
-          const x = cx + gauss() * sx;
-          const y = cy + gauss() * sy;
-          if (x < 0 || x > w || y < 0 || y > h) continue;
-          const r = 0.7 + Math.random() * 1.1;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.globalAlpha = dotAlpha * (0.35 + Math.random() * 0.65);
-          ctx.fill();
-        }
-      });
-      ctx.globalAlpha = 1;
-    };
-    draw();
-    let t;
-    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
-  }
-
-  // Dark panels — lime dots
-  scatter('hero-dots', [
-    { x: 0.78, y: 0.28, spread: 0.13, n: 700 },
-    { x: 0.5, y: 0.85, spread: 0.10, n: 400 },
-    { x: 0.15, y: 0.9, spread: 0.08, n: 250 }
-  ], '#a8e63c', 0.5);
-  scatter('why-dots', [
-    { x: 0.85, y: 0.2, spread: 0.10, n: 500 },
-    { x: 0.1, y: 0.85, spread: 0.08, n: 300 }
-  ], '#a8e63c', 0.35);
-  scatter('cta-dots', [
-    { x: 0.15, y: 0.25, spread: 0.10, n: 500 },
-    { x: 0.85, y: 0.75, spread: 0.09, n: 350 }
-  ], '#a8e63c', 0.35);
-
-  // Light sections — green dots
-  scatter('produce-dots', [
-    { x: 0.12, y: 0.15, spread: 0.09, n: 450 },
-    { x: 0.9, y: 0.9, spread: 0.08, n: 300 }
-  ], '#3e7d32', 0.3);
-  scatter('location-dots', [
-    { x: 0.85, y: 0.25, spread: 0.11, n: 600 },
-    { x: 0.6, y: 0.8, spread: 0.09, n: 350 }
-  ], '#3e7d32', 0.3);
-</script>
+<script src="/nav.js" defer></script>
 </body>
 </html>

@@ -1,729 +1,243 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact — EcoGrow Farms</title>
-  <link rel="icon" type="image/svg+xml" href="/Images/ecogrow-farms-icon-logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    :root {
-      --page:       #e9f0dd;   /* light sage page ground */
-      --page-deep:  #dfe9cf;
-      --card:       #ffffff;
-      --ink:        #121712;   /* near-black green text */
-      --ink-soft:   #3d463c;
-      --ink-mute:   #6b7566;
-      --forest:     #14231a;   /* dark hero panel */
-      --forest-2:   #1b2f22;
-      --forest-3:   #24402e;
-      --lime:       #a8e63c;   /* glow accent on dark */
-      --lime-soft:  rgba(168,230,60,0.16);
-      --green:      #3e7d32;   /* accent on light */
-      --green-deep: #2c5a24;
-      --line:       rgba(18,23,18,0.12);
-      --line-soft:  rgba(18,23,18,0.07);
-      --white:      #f4f8ee;
-      --mist:       rgba(244,248,238,0.62);
-      --mist-dim:   rgba(244,248,238,0.38);
-
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-body:    'Space Grotesk', sans-serif;
-      --font-mono:    'IBM Plex Mono', monospace;
-
-      --radius-lg: 24px;
-      --radius-md: 16px;
-      --radius-sm: 10px;
-    }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--page);
-      color: var(--ink);
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    ::selection { background: var(--lime); color: var(--forest); }
-
-    /* ── NAV — floating pills ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 1rem 2rem;
-      pointer-events: none;
-    }
-    nav > * { pointer-events: auto; }
-    .nav-brand {
-      display: flex; align-items: center; gap: 0.65rem;
-      text-decoration: none;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      padding: 0.5rem 1.1rem 0.5rem 0.7rem; border-radius: 999px;
-      border: 1px solid var(--line-soft);
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-    }
-    .nav-brand-img { width: 30px; height: 30px; object-fit: contain; }
-    .nav-brand-wordmark { display: flex; flex-direction: column; line-height: 1.05; }
-    .nav-brand-wordmark strong {
-      font-weight: 700; font-size: 0.95rem; color: var(--ink); letter-spacing: -0.01em;
-    }
-    .nav-brand-wordmark span {
-      font-family: var(--font-mono); font-size: 0.5rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--green);
-    }
-
-    .nav-links {
-      display: flex; align-items: center; gap: 0.25rem; list-style: none;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      padding: 0.35rem; border-radius: 999px;
-      border: 1px solid var(--line-soft);
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-    }
-    .nav-links a {
-      font-size: 0.82rem; font-weight: 500; color: var(--ink-soft);
-      text-decoration: none; letter-spacing: 0.01em;
-      padding: 0.5rem 1.05rem; border-radius: 999px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-links a:hover { background: var(--page-deep); color: var(--ink); }
-
-    .nav-right { display: flex; align-items: center; gap: 0.5rem; }
-    .nav-cta {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      font-size: 0.82rem; font-weight: 600;
-      text-decoration: none; color: var(--ink);
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      padding: 0.6rem 1.3rem; border-radius: 999px;
-      border: 1.5px solid var(--green);
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-      transition: background 0.2s, color 0.2s;
-    }
-    .nav-cta .arr {
-      width: 20px; height: 20px; border-radius: 50%;
-      border: 1.5px solid var(--green);
-      display: grid; place-items: center;
-      font-size: 0.7rem; color: var(--green);
-      transition: background 0.2s, color 0.2s, transform 0.2s;
-    }
-    .nav-cta:hover { background: var(--forest); color: var(--white); border-color: var(--forest); }
-    .nav-cta:hover .arr { background: var(--lime); border-color: var(--lime); color: var(--forest); transform: translateX(2px); }
-
-    .hamburger {
-      display: none; flex-direction: column; gap: 5px;
-      cursor: pointer; border: 1px solid var(--line-soft); padding: 12px 11px;
-      background: rgba(255,255,255,0.85); backdrop-filter: blur(12px);
-      border-radius: 999px;
-      box-shadow: 0 2px 14px rgba(18,23,18,0.06);
-    }
-    .hamburger span { display: block; width: 20px; height: 2px; background: var(--ink); border-radius: 2px; }
-
-    .drawer {
-      display: none; position: fixed; inset: 0;
-      background: var(--forest); z-index: 290;
-      flex-direction: column; align-items: center; justify-content: center; gap: 1.8rem;
-    }
-    .drawer.open { display: flex; }
-    .drawer a {
-      font-size: 2rem; font-weight: 700;
-      color: var(--white); text-decoration: none; transition: color 0.2s;
-      letter-spacing: -0.02em;
-    }
-    .drawer a:hover { color: var(--lime); }
-    .drawer-close {
-      position: absolute; top: 1.5rem; right: 1.8rem;
-      background: none; border: none; cursor: pointer;
-      font-size: 1.5rem; color: var(--mist);
-    }
-
-    /* ── PAGE HERO — dark inset panel (how-panel pattern) ── */
-    #hero { padding: 5.2rem 1.25rem 1.25rem; }
-    .how-panel {
-      position: relative;
-      background: linear-gradient(160deg, var(--forest) 0%, var(--forest-2) 100%);
-      border-radius: var(--radius-lg); overflow: hidden;
-      padding: clamp(3rem, 6vw, 5.5rem) clamp(1.8rem, 4vw, 4.5rem);
-    }
-    #hero-dots { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .how-wrap { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; }
-    .how-head { max-width: 680px; }
-    .how-head .s-label { color: var(--lime); margin-bottom: 1.3rem; }
-    .how-head .s-label::before { background: var(--lime); }
-    .how-head .s-h2 { color: var(--white); margin-bottom: 0; }
-    .how-head .s-h2 em { color: var(--lime); }
-    .hero-copy-block { margin-top: 2.2rem; max-width: 620px; display: flex; flex-direction: column; gap: 1rem; }
-    .hero-bottom-copy {
-      font-size: 0.94rem; line-height: 1.75; color: var(--mist);
-      font-weight: 300;
-    }
-
-    /* ── SHARED SECTION HEADER ── */
-    .s-label {
-      font-family: var(--font-mono); font-size: 0.62rem; letter-spacing: 0.22em;
-      text-transform: uppercase; color: var(--green);
-      display: inline-flex; align-items: center; gap: 0.55rem;
-      margin-bottom: 1.3rem;
-    }
-    .s-label::before { content: ''; width: 22px; height: 1.5px; background: var(--green); opacity: 0.6; }
-    .s-h2 {
-      font-size: clamp(1.9rem, 3.4vw, 3rem);
-      font-weight: 700; line-height: 1.08; letter-spacing: -0.025em;
-      color: var(--ink); margin-bottom: 1.2rem;
-    }
-    .s-h2 em { font-style: italic; color: var(--green); }
-    .s-sub { font-size: 0.95rem; line-height: 1.85; color: var(--ink-mute); font-weight: 300; }
-
-    /* ── CONTACT MAIN ── */
-    #contact-main { padding: 6rem 0 7rem; }
-    .contact-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    .contact-head { max-width: 620px; margin-bottom: 3.5rem; }
-    .contact-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4.5rem; align-items: start; }
-
-    .contact-sidebar p { font-size: 0.92rem; line-height: 1.88; color: var(--ink-mute); font-weight: 300; margin-bottom: 1.8rem; }
-
-    .farm-ops { display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.8rem; }
-    .farm-op {
-      display: flex; align-items: flex-start; gap: 1.2rem;
-      padding: 1.3rem 1.5rem;
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .farm-op:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(18,23,18,0.08); }
-    .farm-op-icon {
-      width: 42px; height: 42px; flex-shrink: 0; border-radius: 12px;
-      background: #edf6dd; border: 1px solid rgba(62,125,50,0.15);
-      display: grid; place-items: center; font-size: 1.15rem;
-    }
-    .farm-op-title { font-size: 0.7rem; font-family: var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; color: var(--green); margin-bottom: 0.4rem; }
-    .farm-op-desc { font-size: 0.86rem; line-height: 1.6; color: var(--ink); }
-    .farm-op-desc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); transition: color 0.2s, border-color 0.2s; }
-    .farm-op-desc a:hover { color: var(--green); border-color: var(--green); }
-    .ch-note { display: block; margin-top: 0.3rem; font-size: 0.76rem; color: var(--ink-mute); }
-
-    .who-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      overflow: hidden;
-    }
-    .who-card-head {
-      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--green);
-      padding: 1.1rem 1.6rem; border-bottom: 1px solid var(--line-soft);
-    }
-    .who-list { list-style: none; padding: 0.4rem 0; }
-    .product-specs.who-list li {
-      font-size: 0.82rem; color: var(--ink-mute);
-      display: flex; align-items: flex-start; gap: 0.65rem; line-height: 1.6;
-      padding: 0.65rem 1.6rem;
-    }
-    .product-specs.who-list li::before {
-      content: ''; width: 4px; height: 4px; border-radius: 50%;
-      background: var(--green); flex-shrink: 0; margin-top: 0.55rem;
-    }
-
-    /* ── FORM ── */
-    .contact-form-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md);
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      padding: 2.2rem;
-    }
-    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .form-field { display: flex; flex-direction: column; gap: 0.45rem; }
-    .form-label {
-      font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--ink-mute);
-    }
-    .form-label span { color: var(--green); margin-left: 0.2rem; }
-
-    .form-input, .form-select, .form-textarea {
-      background: var(--card); border: 1px solid var(--line);
-      color: var(--ink); font-family: var(--font-body); font-size: 0.85rem;
-      padding: 0.8rem 1rem; border-radius: var(--radius-sm); outline: none;
-      transition: border-color 0.2s, background 0.2s;
-      width: 100%;
-    }
-    .form-input::placeholder, .form-textarea::placeholder { color: var(--ink-mute); opacity: 0.7; }
-    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--green); background: var(--page); }
-
-    .form-select {
-      appearance: none; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7566' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem;
-    }
-    .form-select option { background: var(--card); }
-
-    .form-textarea { resize: vertical; min-height: 140px; line-height: 1.7; }
-
-    .form-check-wrap { display: flex; align-items: flex-start; gap: 0.75rem; }
-    .form-check { width: 16px; height: 16px; flex-shrink: 0; margin-top: 0.15rem; accent-color: var(--green); cursor: pointer; }
-    .form-check-label { font-size: 0.78rem; color: var(--ink-mute); line-height: 1.6; cursor: pointer; }
-    .form-check-label a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--line); }
-    .form-check-label a:hover { color: var(--green); }
-
-    .form-submit {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      background: var(--lime); color: var(--forest);
-      font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; letter-spacing: 0.02em;
-      padding: 0.85rem 1.8rem; border: none; border-radius: 999px;
-      cursor: pointer; transition: filter 0.2s, transform 0.2s; align-self: flex-start;
-    }
-    .form-submit:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .form-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-
-    .form-success {
-      display: none; padding: 1.3rem 1.5rem;
-      background: var(--lime-soft); border: 1px solid rgba(62,125,50,0.2);
-      border-radius: var(--radius-sm);
-    }
-    .form-success p { font-size: 0.86rem; line-height: 1.7; color: var(--green-deep); }
-    .form-success p a { color: var(--green-deep); font-weight: 600; }
-    .form-success strong { font-weight: 700; }
-
-    /* ── WHAT TO EXPECT ── */
-    #expect { padding: 6rem 0 7rem; background: var(--page-deep); }
-    .expect-head { max-width: 620px; margin-bottom: 3rem; }
-    .expect-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    .expect-card {
-      background: var(--card); border: 1px solid var(--line-soft);
-      border-radius: var(--radius-md); padding: 1.9rem 1.8rem;
-      box-shadow: 0 2px 16px rgba(18,23,18,0.04);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-    .expect-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(18,23,18,0.08); }
-    .expect-num {
-      font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--green);
-      display: block; margin-bottom: 1rem;
-    }
-    .expect-title { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.45rem; }
-    .expect-desc { font-size: 0.8rem; line-height: 1.72; color: var(--ink-mute); }
-
-    /* ── FOOTER ── */
-    footer { background: var(--page); padding: 4.5rem 0 2rem; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    .footer-top {
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
-      padding-bottom: 2.8rem;
-      border-bottom: 1px solid var(--line-soft);
-      margin-bottom: 1.6rem;
-    }
-    .footer-brand-wrap { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; text-decoration: none; }
-    .footer-brand-wrap img { width: 34px; height: 34px; object-fit: contain; }
-    .footer-brand-wrap strong { font-weight: 700; font-size: 1rem; color: var(--ink); }
-    .footer-tagline { font-size: 0.8rem; line-height: 1.78; color: var(--ink-mute); max-width: 28ch; }
-    .footer-col-head {
-      font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.2em;
-      text-transform: uppercase; color: var(--green); margin-bottom: 1.1rem;
-    }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
-    .footer-links a { font-size: 0.82rem; color: var(--ink-mute); text-decoration: none; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--ink); }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-    .footer-copy { font-size: 0.72rem; color: var(--ink-mute); }
-    .footer-contact {
-      font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-mute);
-      text-decoration: none; transition: color 0.2s;
-    }
-    .footer-contact:hover { color: var(--green); }
-
-    /* ── SCROLL REVEAL ── */
-    .r { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .r.in { opacity: 1; transform: none; }
-    .d1 { transition-delay: 0.1s; }
-    .d2 { transition-delay: 0.2s; }
-    .d3 { transition-delay: 0.3s; }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 1100px) {
-      .contact-layout { grid-template-columns: 1fr; gap: 3rem; }
-      .expect-grid { grid-template-columns: 1fr 1fr; }
-      .footer-top { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 860px) {
-      .nav-links, .nav-cta { display: none; }
-      .hamburger { display: flex; }
-    }
-    @media (max-width: 768px) {
-      nav { padding: 0.9rem 1rem; }
-      #hero { padding: 4.6rem 0.8rem 0.8rem; }
-      .how-panel { padding: 2.5rem 1.6rem; }
-      #contact-main, #expect { padding: 4rem 0 5rem; }
-      .form-row { grid-template-columns: 1fr; }
-      .expect-grid { grid-template-columns: 1fr; }
-      .footer-top { grid-template-columns: 1fr; }
-      .contact-wrap, .footer-inner { padding: 0 1.4rem; }
-      .contact-form-card { padding: 1.6rem; }
-    }
-    @media (max-width: 480px) {
-      .form-submit { width: 100%; justify-content: center; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .r { opacity: 1; transform: none; transition: none; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — EcoGrow Farms</title>
+<meta name="description" content="Tell us the problem you are trying to solve. A member of the EcoGrow team reads every enquiry and replies within two working days.">
+<meta name="theme-color" content="#0f1f18">
+<link rel="icon" type="image/svg+xml" href="/Images/ecogrow-farms-icon-logo.svg">
+<link rel="preload" href="/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- ═══ NAV ═══ -->
-<nav id="nav">
-  <a href="/" class="nav-brand">
-    <img src="/Images/ecogrow-farms-icon-logo.svg" alt="EcoGrow Farms" class="nav-brand-img">
-    <div class="nav-brand-wordmark">
-      <strong>EcoGrow Farms</strong>
-      <span>Limited</span>
-    </div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="/farm.html">The Farm</a></li>
-    <li><a href="/products.html">Products</a></li>
-    <li><a href="/about.html">About</a></li>
-    <li><a href="/insights.html">Insights</a></li>
-  </ul>
-  <div class="nav-right">
-    <a href="/contact.html" class="nav-cta">Get in touch <span class="arr">→</span></a>
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+<header class="masthead" id="masthead">
+  <div class="masthead-in">
+    <a class="brand" href="/">
+      <img src="/Images/ecogrow-farms-icon-logo.svg" alt="" width="34" height="34">
+      <b>EcoGrow Farms</b>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/farm.html">The farm</a></li>
+        <li><a href="/products.html">Products</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/insights.html">Insights</a></li>
+      </ul>
+    </nav>
+    <a class="nav-act" href="/contact.html" aria-current="page">Contact us</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="masthead">Menu</button>
   </div>
-</nav>
+</header>
 
-<div class="drawer" id="drawer">
-  <button class="drawer-close" id="drawer-close" aria-label="Close menu">✕</button>
-  <a href="/farm.html">The Farm</a>
-  <a href="/products.html">Products</a>
-  <a href="/about.html">About</a>
-  <a href="/insights.html">Insights</a>
-  <a href="/contact.html">Get in touch</a>
-</div>
+<main id="main">
 
-
-<!-- ═══ PAGE HERO ═══ -->
-<section id="hero">
-  <div class="how-panel">
-    <canvas id="hero-dots"></canvas>
-    <div class="how-wrap">
-      <div class="how-head">
-        <div class="s-label r">Get in Touch</div>
-        <h2 class="s-h2 r d1">Tell us<br><em>the problem.</em></h2>
-      </div>
-      <div class="hero-copy-block">
-        <p class="hero-bottom-copy r d2">We don&#8217;t start with a product pitch. We start with the problem you are trying to solve &#8212; whether that&#8217;s early warning for a farming cooperative, parametric triggers for an insurer, or procurement traceability for an institutional buyer.</p>
-        <p class="hero-bottom-copy r d3">If our tools are the right fit, we&#8217;ll say so. If they&#8217;re not, we&#8217;ll say that too.</p>
-      </div>
+  <section class="page-head">
+    <div class="shell">
+      <h1>Tell us the problem.</h1>
+      <p class="band-intro">We do not start with a product pitch. We start with the problem you are trying to solve, whether that is early warning for a cooperative, parametric triggers for an insurer, or procurement traceability for an institutional buyer. If our tools fit, we will say so. <span class="flagged">If they do not, we will say that too.</span></p>
     </div>
-  </div>
-</section>
+  </section>
 
+  <section class="band">
+    <div class="shell split-wide">
 
-<!-- ═══ CONTACT MAIN ═══ -->
-<section id="contact-main">
-  <div class="contact-wrap">
-    <div class="contact-layout">
+      <form class="form" id="enquiry" novalidate>
+        <h2>Send us an enquiry</h2>
+        <p class="band-intro" style="margin-bottom:var(--s6)">Required fields are marked. Nothing here is stored on this site; the form composes an email in your own mail client.</p>
 
-      <!-- Sidebar -->
-      <div class="contact-sidebar r">
-        <div class="s-label">Contact</div>
-        <h2 class="s-h2">We respond to<br>every message<br><em>personally.</em></h2>
-        <p>No auto-responder. No sales funnel. A member of the EcoGrow team will read your message and reply within two working days.</p>
-
-        <div class="farm-ops">
-          <div class="farm-op">
-            <div class="farm-op-icon">&#9993;</div>
-            <div>
-              <div class="farm-op-title">Email</div>
-              <div class="farm-op-desc"><a href="mailto:info@ecogrowfarms.com">info@ecogrowfarms.com</a>
-                <span class="ch-note">General enquiries and partnerships</span>
-              </div>
-            </div>
-          </div>
-          <div class="farm-op">
-            <div class="farm-op-icon">&#127807;</div>
-            <div>
-              <div class="farm-op-title">Farm &amp; produce</div>
-              <div class="farm-op-desc"><a href="mailto:farm@ecogrowfarms.com">farm@ecogrowfarms.com</a>
-                <span class="ch-note">Procurement and supply chain enquiries</span>
-              </div>
-            </div>
-          </div>
-          <div class="farm-op">
-            <div class="farm-op-icon">&#128187;</div>
-            <div>
-              <div class="farm-op-title">Product &amp; API</div>
-              <div class="farm-op-desc"><a href="mailto:products@ecogrowfarms.com">products@ecogrowfarms.com</a>
-                <span class="ch-note">Technical integrations and pilot programmes</span>
-              </div>
-            </div>
-          </div>
-          <div class="farm-op">
-            <div class="farm-op-icon">&#128205;</div>
-            <div>
-              <div class="farm-op-title">Location</div>
-              <div class="farm-op-desc">Ede, Osun State, Nigeria
-                <span class="ch-note">Primary farm &amp; operations base</span>
-              </div>
-            </div>
-          </div>
+        <div class="field">
+          <label for="name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
         </div>
 
-        <div class="who-card">
-          <div class="who-card-head">Who we hear from most</div>
-          <ul class="product-specs who-list">
-            <li>Humanitarian agencies seeking crop failure early warning</li>
-            <li>Agri-insurers exploring parametric trigger infrastructure</li>
-            <li>Government ministries and extension services</li>
-            <li>Institutional buyers requiring supply-chain traceability</li>
-            <li>Cooperatives and commodity offtakers</li>
-            <li>Researchers and development programme operators</li>
-          </ul>
+        <div class="field">
+          <label for="org">Organisation</label>
+          <input id="org" name="org" type="text" autocomplete="organization">
         </div>
-      </div>
 
-      <!-- Form -->
-      <div class="r d1">
-        <div class="contact-form-card">
-          <form class="contact-form" id="contact-form" onsubmit="handleSubmit(event)" novalidate>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label class="form-label" for="cf-name">Full name <span>*</span></label>
-                <input type="text" id="cf-name" class="form-input" placeholder="Your name" required>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="cf-org">Organisation</label>
-                <input type="text" id="cf-org" class="form-input" placeholder="Agency, company, or cooperative">
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label class="form-label" for="cf-email">Email address <span>*</span></label>
-                <input type="email" id="cf-email" class="form-input" placeholder="you@organisation.com" required>
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="cf-country">Country</label>
-                <input type="text" id="cf-country" class="form-input" placeholder="e.g. Nigeria, Kenya, Ghana">
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label class="form-label" for="cf-topic">What are you reaching out about? <span>*</span></label>
-              <select id="cf-topic" class="form-select" required>
-                <option value="" disabled selected>Select a topic</option>
-                <option value="cropsentinel">CropSentinel &#8212; crop failure early warning</option>
-                <option value="soilpulse">SoilPulse &#8212; soil intelligence &amp; IoT sensors</option>
-                <option value="harvestiq">HarvestIQ &#8212; market price intelligence</option>
-                <option value="irrigateai">IrrigateAI &#8212; irrigation scheduling</option>
-                <option value="multi-product">Multiple products / full pipeline</option>
-                <option value="produce">Farm produce &amp; procurement</option>
-                <option value="partnership">Institutional partnership or programme</option>
-                <option value="research">Research or data collaboration</option>
-                <option value="other">Something else</option>
-              </select>
-            </div>
-
-            <div class="form-field">
-              <label class="form-label" for="cf-message">Tell us about the problem you&#8217;re trying to solve <span>*</span></label>
-              <textarea id="cf-message" class="form-textarea" placeholder="The more context you can give us &#8212; geography, scale, what you&#8217;ve already tried &#8212; the more useful our first reply will be." required></textarea>
-            </div>
-
-            <div class="form-check-wrap">
-              <input type="checkbox" id="cf-consent" class="form-check" required>
-              <label for="cf-consent" class="form-check-label">
-                I agree to EcoGrow Farms storing my details to respond to this enquiry, in line with the <a href="/privacy.html">Privacy Policy</a>.
-              </label>
-            </div>
-
-            <button type="submit" class="form-submit" id="cf-submit">
-              Send message &#8594;
-            </button>
-
-            <div class="form-success" id="cf-success">
-              <p><strong>Message received.</strong> A member of the EcoGrow team will review it and reply within two working days. If your enquiry is urgent, email us directly at <a href="mailto:info@ecogrowfarms.com">info@ecogrowfarms.com</a>.</p>
-            </div>
-
-          </form>
+        <div class="field">
+          <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
         </div>
-      </div>
 
-    </div>
-  </div>
-</section>
+        <div class="field">
+          <label for="country">Country</label>
+          <input id="country" name="country" type="text" autocomplete="country-name">
+        </div>
 
+        <div class="field">
+          <label for="topic">What are you reaching out about? <span class="req" aria-hidden="true">*</span></label>
+          <select id="topic" name="topic" required>
+            <option value="">Choose a topic</option>
+            <option>CropSentinel — crop failure early warning</option>
+            <option>FloodSentinel — flood forecasting and damage mapping</option>
+            <option>OriginProof — deforestation-free compliance</option>
+            <option>FieldMap — plot boundaries and crop type</option>
+            <option>SoilPulse — soil intelligence and sensors</option>
+            <option>HarvestIQ — market price intelligence</option>
+            <option>IrrigateAI — irrigation scheduling</option>
+            <option>Several products, or the full pipeline</option>
+            <option>Farm produce and procurement</option>
+            <option>Institutional partnership or programme</option>
+            <option>Research or data collaboration</option>
+            <option>Something else</option>
+          </select>
+        </div>
 
-<!-- ═══ WHAT TO EXPECT ═══ -->
-<section id="expect">
-  <div class="contact-wrap">
-    <div class="expect-head">
-      <div class="s-label r">What happens next</div>
-      <h2 class="s-h2 r d1">Three steps, <em>no funnel.</em></h2>
-    </div>
-    <div class="expect-grid">
-      <div class="expect-card r">
-        <span class="expect-num">01</span>
-        <div class="expect-title">We read it ourselves</div>
-        <p class="expect-desc">Your message goes to a person, not a CRM queue. The founder or a senior team member reads every initial enquiry before we reply.</p>
-      </div>
-      <div class="expect-card r d1">
-        <span class="expect-num">02</span>
-        <div class="expect-title">We reply within two working days</div>
-        <p class="expect-desc">Usually faster. Our reply will either ask a clarifying question, propose a call, or tell you directly whether we think our tools are the right fit for your situation.</p>
-      </div>
-      <div class="expect-card r d2">
-        <span class="expect-num">03</span>
-        <div class="expect-title">We start with the problem, not the product</div>
-        <p class="expect-desc">If you&#8217;re a good fit, we&#8217;ll propose a pilot structure. If you&#8217;re not, we&#8217;ll tell you honestly &#8212; and often point you toward who might be a better fit.</p>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="field">
+          <label for="message">Tell us about the problem you are trying to solve <span class="req" aria-hidden="true">*</span>
+            <span class="hint">What decision are you trying to make, and what data do you have now?</span>
+          </label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
 
+        <button class="btn" type="submit">Compose the email</button>
+        <p id="enquiry-status" role="status" style="margin-top:var(--s4);font-size:.9375rem;color:var(--ink-muted)"></p>
+      </form>
 
-<!-- ═══ FOOTER ═══ -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
       <div>
-        <a href="/" class="footer-brand-wrap">
-          <img src="/Images/ecogrow-farms-icon-logo.svg" alt="EcoGrow Farms">
-          <strong>EcoGrow Farms Limited</strong>
-        </a>
-        <p class="footer-tagline">Nigerian agribusiness with its own intelligence layer. Growing food. Building software. Feeding better decisions.</p>
+        <h2>We answer every message ourselves</h2>
+        <div class="prose">
+          <p>No auto-responder and no sales funnel. A member of the team reads your message and replies within two working days.</p>
+        </div>
+
+        <table class="ledger" style="margin-top:var(--s6)">
+          <caption>Where to write</caption>
+          <tbody>
+            <tr><th scope="row">General enquiries and partnerships</th><td><a href="mailto:info@ecogrowfarms.com">info@ecogrowfarms.com</a></td></tr>
+            <tr><th scope="row">Procurement and supply chain</th><td><a href="mailto:farm@ecogrowfarms.com">farm@ecogrowfarms.com</a></td></tr>
+            <tr><th scope="row">Technical integrations and pilots</th><td><a href="mailto:products@ecogrowfarms.com">products@ecogrowfarms.com</a></td></tr>
+            <tr><th scope="row">Farm and operations base</th><td>Ede, Osun State, Nigeria</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="margin-top:var(--s8)">Who we hear from most</h3>
+        <ul class="entries">
+          <li><p>Humanitarian agencies seeking crop failure early warning</p></li>
+          <li><p>Agri-insurers exploring parametric trigger infrastructure</p></li>
+          <li><p>Government ministries and extension services</p></li>
+          <li><p>Institutional buyers requiring supply-chain traceability</p></li>
+          <li><p>Cooperatives and commodity offtakers</p></li>
+          <li><p>Researchers and development programme operators</p></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="band-sunk">
+    <div class="shell">
+      <h2>What happens after you write</h2>
+      <p class="band-intro">Three steps, and none of them is a funnel.</p>
+      <ol class="sequence sequence-3">
+        <li>
+          <h3>We read it ourselves</h3>
+          <p>Your message goes to a person, not a CRM queue. A founder or senior team member reads every initial enquiry before we reply.</p>
+        </li>
+        <li>
+          <h3>We reply within two working days</h3>
+          <p>Usually faster. The reply either asks a clarifying question, proposes a call, or tells you directly whether our tools fit your situation.</p>
+        </li>
+        <li>
+          <h3>We start with the problem</h3>
+          <p>If there is a fit, we propose a pilot structure. If there is not, we say so, and often point you toward who might suit you better.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <img src="/Images/ecogrow-farms-icon-logo.svg" alt="" width="32" height="32">
+          <b>EcoGrow Farms Limited</b>
+        </div>
+        <p>A farm in Ede, Osun State, that builds the intelligence tools African agriculture was never designed for.</p>
       </div>
       <div>
-        <div class="footer-col-head">Products</div>
-        <ul class="footer-links">
+        <h2>Products</h2>
+        <ul>
           <li><a href="/products.html#cropsentinel">CropSentinel</a></li>
           <li><a href="/products.html#soilpulse">SoilPulse</a></li>
           <li><a href="/products.html#harvestiq">HarvestIQ</a></li>
+          <li><a href="/products.html#floodsentinel">FloodSentinel</a></li>
+          <li><a href="/products.html#originproof">OriginProof</a></li>
+          <li><a href="/products.html#fieldmap">FieldMap</a></li>
           <li><a href="/products.html#irrigateai">IrrigateAI</a></li>
         </ul>
       </div>
       <div>
-        <div class="footer-col-head">Company</div>
-        <ul class="footer-links">
-          <li><a href="/farm.html">The Farm</a></li>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/farm.html">The farm</a></li>
           <li><a href="/about.html">About</a></li>
           <li><a href="/insights.html">Insights</a></li>
           <li><a href="/contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <div class="footer-col-head">Legal</div>
-        <ul class="footer-links">
-          <li><a href="/privacy.html">Privacy Policy</a></li>
-          <li><a href="/terms.html">Terms of Use</a></li>
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy.html">Privacy policy</a></li>
+          <li><a href="/terms.html">Terms of use</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copy">&copy; 2026 EcoGrow Farms Limited. All rights reserved.</p>
-      <a href="mailto:info@ecogrowfarms.com" class="footer-contact">info@ecogrowfarms.com</a>
+    <div class="foot-end">
+      <p>© 2026 EcoGrow Farms Limited</p>
+      <p><a href="mailto:info@ecogrowfarms.com">info@ecogrowfarms.com</a></p>
     </div>
   </div>
 </footer>
 
-
+<script src="/nav.js" defer></script>
 <script>
-  // Mobile drawer
-  const hamburger = document.getElementById('hamburger');
-  const drawer = document.getElementById('drawer');
-  const drawerClose = document.getElementById('drawer-close');
-  if (hamburger && drawer) {
-    const closeDrawer = () => {
-      drawer.classList.remove('open');
-      hamburger.setAttribute('aria-expanded', 'false');
-    };
-    const openDrawer = () => {
-      drawer.classList.add('open');
-      hamburger.setAttribute('aria-expanded', 'true');
-    };
-    hamburger.addEventListener('click', () => drawer.classList.contains('open') ? closeDrawer() : openDrawer());
-    if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
-    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
-    drawer.addEventListener('click', (e) => { if (e.target === drawer) closeDrawer(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
-    window.addEventListener('resize', () => { if (window.innerWidth > 860) closeDrawer(); });
-  }
+(function () {
+  var form = document.getElementById('enquiry');
+  var status = document.getElementById('enquiry-status');
+  if (!form || !status) return;
 
-  // Contact form submit (behavior unchanged from original)
-  function handleSubmit(e) {
-    e.preventDefault();
-    const form = document.getElementById('contact-form');
-    const btn = document.getElementById('cf-submit');
-    const success = document.getElementById('cf-success');
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    setTimeout(() => {
-      btn.style.display = 'none';
-      success.style.display = 'block';
-      form.querySelectorAll('input, select, textarea').forEach(el => el.disabled = true);
-    }, 800);
-  }
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
 
-  // Scroll reveal
-  const els = document.querySelectorAll('.r');
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
-  }, { threshold: 0.1 });
-  els.forEach(el => obs.observe(el));
+    var missing = [];
+    ['name', 'email', 'topic', 'message'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el.value.trim()) missing.push(el.previousElementSibling ? id : id);
+    });
 
-  // Particle scatter — gaussian dot clusters
-  function gauss() {
-    let u = 0, v = 0;
-    while (u === 0) u = Math.random();
-    while (v === 0) v = Math.random();
-    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
-  }
-  function scatter(canvasId, clusters, color, dotAlpha) {
-    const canvas = document.getElementById(canvasId);
-    if (!canvas) return;
-    const draw = () => {
-      const parent = canvas.parentElement;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = parent.clientWidth, h = parent.clientHeight;
-      canvas.width = w * dpr; canvas.height = h * dpr;
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      clusters.forEach(c => {
-        const cx = c.x * w, cy = c.y * h;
-        const sx = c.spread * Math.min(w, 900), sy = c.spread * Math.min(h, 900);
-        for (let i = 0; i < c.n; i++) {
-          const x = cx + gauss() * sx;
-          const y = cy + gauss() * sy;
-          if (x < 0 || x > w || y < 0 || y > h) continue;
-          const r = 0.7 + Math.random() * 1.1;
-          ctx.beginPath();
-          ctx.arc(x, y, r, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.globalAlpha = dotAlpha * (0.35 + Math.random() * 0.65);
-          ctx.fill();
-        }
-      });
-      ctx.globalAlpha = 1;
-    };
-    draw();
-    let t;
-    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
-  }
+    if (missing.length) {
+      status.textContent = 'Please complete the required fields before sending.';
+      document.getElementById(missing[0]).focus();
+      return;
+    }
 
-  // Dark panel — lime dots
-  scatter('hero-dots', [
-    { x: 0.88, y: 0.2, spread: 0.10, n: 500 },
-    { x: 0.08, y: 0.85, spread: 0.08, n: 300 }
-  ], '#a8e63c', 0.35);
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var body = [
+      'Name: ' + v('name'),
+      'Organisation: ' + (v('org') || '—'),
+      'Email: ' + v('email'),
+      'Country: ' + (v('country') || '—'),
+      'Topic: ' + v('topic'),
+      '',
+      v('message')
+    ].join('\n');
+
+    status.textContent = 'Your email client should now open with this message ready to send. If nothing happens, email info@ecogrowfarms.com directly.';
+    window.location.href = 'mailto:info@ecogrowfarms.com'
+      + '?subject=' + encodeURIComponent('Enquiry: ' + v('topic'))
+      + '&body=' + encodeURIComponent(body);
+  });
+})();
 </script>
 </body>
 </html>
